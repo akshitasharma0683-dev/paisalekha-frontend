@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function Register() {
   const [username, setUsername] = useState("");
@@ -29,42 +30,65 @@ function Register() {
   };
 
   return (
-    <div className="auth-form">
-      <h2>Create account</h2>
+  <div className="auth-page">
 
-      <p className="form-subtitle">
-        Start managing your finances today
-      </p>
+    <div className="auth-card">
 
-      <label>Username</label>
-      <input
-        type="text"
-        placeholder="Choose a username"
-        value={username}
-        onChange={(event) => setUsername(event.target.value)}
-      />
+      <div className="brand">
+        <div className="brand-icon">₹</div>
 
-      <label>Email</label>
-      <input
-        type="email"
-        placeholder="Enter your email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-      />
+        <h1>PaisaLekha</h1>
 
-      <label>Password</label>
-      <input
-        type="password"
-        placeholder="Create a password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-      />
+        <p>Take control of your money.</p>
+      </div>
 
-      <button onClick={handleRegister}>
-        Create Account
-      </button>
+      <div className="auth-form">
+
+        <h2>Create account</h2>
+
+        <p className="form-subtitle">
+          Start managing your finances today
+        </p>
+
+        <label>Username</label>
+
+        <input
+          type="text"
+          placeholder="Choose a username"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+        />
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          placeholder="Enter your email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          placeholder="Create a password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+        />
+
+        <button onClick={handleRegister}>
+          Create Account
+        </button>
+          <p className="auth-switch">
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
+      </div>
+
     </div>
-  );
+
+  </div>
+);
 }
 
 export default Register;
