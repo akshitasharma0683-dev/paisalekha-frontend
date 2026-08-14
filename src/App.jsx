@@ -1,40 +1,47 @@
 import { useState } from "react";
+import Login from "./components/Login";
+import Register from "./components/Register";
 
 function App() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [showLogin, setShowLogin] = useState(true);
+
   return (
-    <div>
-      <h1>PaisaLekha 💸</h1>
+    <div className="auth-page">
 
-      <h2>Login</h2>
+      <div className="auth-card">
 
-      <input
-  type="email"
-  placeholder="Enter Email"
-  value={email}
-  onChange={(event) => setEmail(event.target.value)}
-/>
-      <br />
+        <div className="brand">
+          <div className="brand-icon">₹</div>
 
-      <br />
+          <h1>PaisaLekha</h1>
 
-     <input
-  type="password"
-  placeholder="Enter Password"
-  value={password}
-  onChange={(event) =>
-    setPassword(event.target.value)
-  }
-/>
-      <br />
-      <br />
+          <p>
+            Take control of your money.
+          </p>
+        </div>
 
-      <button>Login</button>
+        <div className="auth-tabs">
 
-      <p>Email: {email}</p>
-<p>Password: {password}</p>
-<p>Character Count: {password.length}</p>
+          <button
+            className={showLogin ? "tab active" : "tab"}
+            onClick={() => setShowLogin(true)}
+          >
+            Login
+          </button>
+
+          <button
+            className={!showLogin ? "tab active" : "tab"}
+            onClick={() => setShowLogin(false)}
+          >
+            Register
+          </button>
+
+        </div>
+
+        {showLogin ? <Login /> : <Register />}
+
+      </div>
+
     </div>
   );
 }

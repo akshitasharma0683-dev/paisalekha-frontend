@@ -1,0 +1,70 @@
+import { useState } from "react";
+import axios from "axios";
+
+function Register() {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleRegister = async () => {
+    const registerData = {
+      username,
+      email,
+      password
+    };
+
+    try {
+      const response = await axios.post(
+        "http://localhost:8080/user/register",
+        registerData
+      );
+
+      console.log("Registration successful");
+      console.log(response.data);
+
+    } catch (error) {
+      console.log("Registration failed");
+      console.log(error);
+    }
+  };
+
+  return (
+    <div className="auth-form">
+      <h2>Create account</h2>
+
+      <p className="form-subtitle">
+        Start managing your finances today
+      </p>
+
+      <label>Username</label>
+      <input
+        type="text"
+        placeholder="Choose a username"
+        value={username}
+        onChange={(event) => setUsername(event.target.value)}
+      />
+
+      <label>Email</label>
+      <input
+        type="email"
+        placeholder="Enter your email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+      />
+
+      <label>Password</label>
+      <input
+        type="password"
+        placeholder="Create a password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+      />
+
+      <button onClick={handleRegister}>
+        Create Account
+      </button>
+    </div>
+  );
+}
+
+export default Register;
