@@ -1,7 +1,10 @@
 
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import "../css/navbar.css";
 
 function Navbar() {
+    const [menuOpen, setMenuOpen] = useState(false);
     const navigate = useNavigate();
 
     const handleLogout = () => {
@@ -9,40 +12,82 @@ function Navbar() {
         navigate("/login");
     };
 
+    const closeMenu = () => setMenuOpen(false);
+
     return (
-        <nav style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "16px 30px",
-            background: "#111827",
-            color: "white"
-        }}>
-            <h2 style={{ margin: 0 }}>PaisaLekha</h2>
-
-            <div style={{ display: "flex", gap: "25px" }}>
-                <Link to="/dashboard" style={linkStyle}>Dashboard</Link>
-                <Link to="/income" style={linkStyle}>Income</Link>
-                <Link to="/expenses" style={linkStyle}>Expenses</Link>
-            </div>
-
+        <>
             <button
-                onClick={handleLogout}
-                style={{
-                    padding: "8px 16px",
-                    cursor: "pointer"
-                }}
+                className="menu-toggle"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Toggle navigation"
             >
-                Logout
+                {menuOpen ? "✕" : "☰"}
             </button>
-        </nav>
+
+            {menuOpen && (
+                <div className="sidebar-overlay" onClick={closeMenu}></div>
+            )}
+
+            <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
+                <div className="sidebar-brand">
+                    <div className="sidebar-logo">P</div>
+                    <div>
+                        <h2>PaisaLekha</h2>
+                        <span>PERSONAL FINANCE</span>
+                    </div>
+                </div>
+
+                <div className="sidebar-section-label">
+                    MENU
+                </div>
+
+                <nav className="sidebar-nav">
+                    <NavLink
+                        to="/dashboard"
+                        onClick={closeMenu}
+                        className={({ isActive }) =>
+                            isActive ? "sidebar-link active" : "sidebar-link"
+                        }
+                    >
+                        <span className="nav-icon">▦</span>
+                        Dashboard
+                    </NavLink>
+
+                    <NavLink
+                        to="/income"
+                        onClick={closeMenu}
+                        className={({ isActive }) =>
+                            isActive ? "sidebar-link active" : "sidebar-link"
+                        }
+                    >
+                        <span className="nav-icon">↗</span>
+                        Income
+                    </NavLink>
+
+                    <NavLink
+                        to="/expenses"
+                        onClick={closeMenu}
+                        className={({ isActive }) =>
+                            isActive ? "sidebar-link active" : "sidebar-link"
+                        }
+                    >
+                        <span className="nav-icon">↙</span>
+                        Expenses
+                    </NavLink>
+                </nav>
+
+                <div className="sidebar-bottom">
+                    <button
+                        className="sidebar-logout"
+                        onClick={handleLogout}
+                    >
+                        <span className="nav-icon">⇥</span>
+                        Logout
+                    </button>
+                </div>
+            </aside>
+        </>
     );
 }
-
-const linkStyle = {
-    color: "white",
-    textDecoration: "none",
-    fontWeight: "500"
-};
 
 export default Navbar;

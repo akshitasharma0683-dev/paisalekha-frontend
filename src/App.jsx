@@ -15,7 +15,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Login />} />
+        <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
@@ -23,16 +23,30 @@ function App() {
           path="/*"
           element={
             token ? (
-              <>
+              <div className="app-layout">
                 <Navbar />
 
-                <Routes>
-                  <Route path="/dashboard" element={<Dashboard />} />
-                  <Route path="/income" element={<Income />} />
-                  <Route path="/expenses" element={<Expenses />} />
-                  <Route path="*" element={<Navigate to="/dashboard" />} />
-                </Routes>
-              </>
+                <main className="main-content">
+                  <Routes>
+                    <Route
+                      path="/dashboard"
+                      element={<Dashboard />}
+                    />
+                    <Route
+                      path="/income"
+                      element={<Income />}
+                    />
+                    <Route
+                      path="/expenses"
+                      element={<Expenses />}
+                    />
+                    <Route
+                      path="*"
+                      element={<Navigate to="/dashboard" />}
+                    />
+                  </Routes>
+                </main>
+              </div>
             ) : (
               <Navigate to="/login" />
             )

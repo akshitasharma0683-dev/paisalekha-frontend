@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
-
+import "../css/income.css";
 function Income() {
     const [incomes, setIncomes] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -26,7 +26,6 @@ function Income() {
                 "http://localhost:8080/income",
                 { headers }
             );
-
             setIncomes(response.data);
         } catch (error) {
             console.error(error);
@@ -72,7 +71,6 @@ function Income() {
                     incomeData,
                     { headers }
                 );
-
                 setMessage("Income updated successfully!");
             } else {
                 await axios.post(
@@ -80,7 +78,6 @@ function Income() {
                     incomeData,
                     { headers }
                 );
-
                 setMessage("Income added successfully!");
             }
 
@@ -130,109 +127,197 @@ function Income() {
         }
     };
 
-    if (loading) return <p>Loading income...</p>;
+    const formatCurrency = (amount) =>
+        new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 2,
+        }).format(amount || 0);
+
+    const totalIncome = incomes.reduce(
+        (total, income) => total + Number(income.amount || 0),
+        0
+    );
+
+    if (loading) {
+        return <div className="page-container"><p>Loading income...</p></div>;
+    }
 
     return (
-        <div style={{ padding: "30px" }}>
-            <h1>PaisaLekha Income</h1>
-            <p>Manage your income records</p>
+        <div className="page-container">
 
-            {message && <p>{message}</p>}
+            <div className="page-heading">
+                <div>
+                    <h1>Income</h1>
+                    <p>Track and manage all your earnings.</p>
+                </div>
 
-            <h2>{editingIncomeId ? "Update Income" : "Add Income"}</h2>
+                <div className="heading-icon income-icon">↗</div>
+            </div>
 
-            <form onSubmit={handleSubmit}>
-                <label>Amount</label>
-                <input
-                    type="number"
-                    name="amount"
-                    value={form.amount}
-                    onChange={handleChange}
-                    min="0.01"
-                    step="0.01"
-                    required
-                />
+            <div className="summary-grid">
+                <div className="summary-card income-summary">
+                    <div className="summary-label">Total Income</div>
+                    <div className="summary-value">
+                        {formatCurrency(totalIncome)}
+                    </div>
+                    <div className="summary-note">
+                        Across all recorded transactions
+                    </div>
+                </div>
 
-                <br /><br />
+                <div className="summary-card">
+                    <div className="summary-label">Total Transactions</div>
+                    <div className="summary-value">{incomes.length}</div>
+                    <div className="summary-note">
+                        Income records added
+                    </div>
+                </div>
+            </div>
 
-                <label>Source</label>
-                <input
-                    type="text"
-                    name="source"
-                    value={form.source}
-                    onChange={handleChange}
-                    placeholder="Salary, Freelancing, etc."
-                    maxLength="100"
-                    required
-                />
-
-                <br /><br />
-
-                <label>Income Date</label>
-                <input
-                    type="date"
-                    name="incomeDate"
-                    value={form.incomeDate}
-                    onChange={handleChange}
-                    required
-                />
-
-                <br /><br />
-
-                <button type="submit">
-                    {editingIncomeId ? "Update Income" : "Add Income"}
-                </button>
-
-                {editingIncomeId && (
-                    <button type="button" onClick={resetForm}>
-                        Cancel
-                    </button>
-                )}
-            </form>
-
-            <hr />
-
-            <h2>All Income Records</h2>
-
-            {incomes.length === 0 ? (
-                <p>No income records yet.</p>
-            ) : (
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Source</th>
-                            <th>Amount</th>
-                            <th>Date</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {incomes.map((income) => (
-                            <tr key={income.incomeId}>
-                                <td>{income.source}</td>
-                                <td>₹{income.amount}</td>
-                                <td>{income.incomeDate}</td>
-                                <td>
-                                    <button
-                                        onClick={() => handleEdit(income)}
-                                    >
-                                        Edit
-                                    </button>
-
-                                    <button
-                                        onClick={() =>
-                                            handleDelete(income.incomeId)
-                                        }
-                                    >
-                                        Delete
-                                    </button>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+            {message && (
+                <div className="status-message">{message}</div>
             )}
+
+            <div className="content-card">
+                <div className="card-heading">
+                    <div>
+                        <h2>
+                            {editingIncomeId ? "Edit Income" : "Add New Income"}
+                        </h2>
+                        <p>Enter the details of your income.</p>
+                    </div>
+                </div>
+
+                <form onSubmit={handleSubmit} className="income-form">
+
+                    <div className="form-group">
+                        <label>Amount (₹)</label>
+                        <input
+                            type="number"
+                            name="amount"
+                            value={form.amount}
+                            onChange={handleChange}
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label>Income Source</label>
+                        <input
+                            type="text"
+                            name="source"
+                            value={form.source}
+                            onChange={handleChange}
+                            placeholder="Salary, Freelancing, etc."
+                            maxLength="100"
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label>Income Date</label>
+                        <input
+                            type="date"
+                            name="incomeDate"
+                            value={form.incomeDate}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="form-actions">
+                        <button type="submit" className="primary-btn">
+                            {editingIncomeId ? "Save Changes" : "+ Add Income"}
+                        </button>
+
+                        {editingIncomeId && (
+                            <button
+                                type="button"
+                                className="secondary-btn"
+                                onClick={resetForm}
+                            >
+                                Cancel
+                            </button>
+                        )}
+                    </div>
+                </form>
+            </div>
+
+            <div className="content-card">
+                <div className="card-heading">
+                    <div>
+                        <h2>Income History</h2>
+                        <p>Your previously recorded income.</p>
+                    </div>
+                    <span className="record-count">
+                        {incomes.length} records
+                    </span>
+                </div>
+
+                {incomes.length === 0 ? (
+                    <div className="empty-state">
+                        <div className="empty-icon">₹</div>
+                        <h3>No income records yet</h3>
+                        <p>Add your first income entry to get started.</p>
+                    </div>
+                ) : (
+                    <div className="table-wrapper">
+                        <table className="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Income Source</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {incomes.map((income) => (
+                                    <tr key={income.incomeId}>
+                                        <td>
+                                            <div className="transaction-name">
+                                                <span className="transaction-icon income-icon">
+                                                    ↗
+                                                </span>
+                                                <span>{income.source}</span>
+                                            </div>
+                                        </td>
+
+                                        <td className="income-amount">
+                                            +{formatCurrency(income.amount)}
+                                        </td>
+
+                                        <td>{income.incomeDate}</td>
+
+                                        <td>
+                                            <div className="table-actions">
+                                                <button
+                                                    className="edit-btn"
+                                                    onClick={() => handleEdit(income)}
+                                                >
+                                                    Edit
+                                                </button>
+
+                                                <button
+                                                    className="delete-btn"
+                                                    onClick={() => handleDelete(income.incomeId)}
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

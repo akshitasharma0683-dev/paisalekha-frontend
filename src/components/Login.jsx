@@ -2,7 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
-
+import "../css/auth.css";
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
