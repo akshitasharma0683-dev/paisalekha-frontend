@@ -9,6 +9,10 @@ function Expenses() {
     const [message, setMessage] = useState("");
     const [editingExpenseId, setEditingExpenseId] = useState(null);
 
+    const [showCategoryForm, setShowCategoryForm] = useState(false);
+    const [categoryName, setCategoryName] = useState("");
+    const [categoryDescription, setCategoryDescription] = useState("");
+
     const [form, setForm] = useState({
         categoryId: "",
         amount: "",
@@ -116,6 +120,45 @@ function Expenses() {
         setMessage("");
     };
 
+    const handleAddCategory = async () => {
+        if (!categoryName.trim()) {
+            setMessage("Category name is required.");
+            return;
+        }
+
+        try {
+            const response = await axios.post(
+                "http://localhost:8080/categories",
+                {
+                    name: categoryName.trim(),
+                    description: categoryDescription.trim(),
+                },
+                { headers }
+            );
+
+            const newCategory = response.data;
+
+            setCategories((previous) => [...previous, newCategory]);
+
+            setForm((previous) => ({
+                ...previous,
+                categoryId: String(newCategory.categoryId),
+            }));
+
+            setCategoryName("");
+            setCategoryDescription("");
+            setShowCategoryForm(false);
+
+            setMessage("Category added successfully!");
+
+        } catch (error) {
+            console.error(error);
+            setMessage(
+                error.response?.data?.message || "Failed to add category."
+            );
+        }
+    };
+
     const handleDelete = async (expenseId) => {
         if (!window.confirm("Delete this expense?")) return;
 
@@ -152,22 +195,76 @@ function Expenses() {
 
             <form onSubmit={handleSubmit}>
                 <label>Category</label>
-                <select
-                    name="categoryId"
-                    value={form.categoryId}
-                    onChange={handleChange}
-                    required
-                >
-                    <option value="">Select category</option>
-                    {categories.map((category) => (
-                        <option
-                            key={category.categoryId}
-                            value={category.categoryId}
+
+                <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                    <select
+                        name="categoryId"
+                        value={form.categoryId}
+                        onChange={handleChange}
+                        required
+                    >
+                        <option value="">Select category</option>
+
+                        {categories.map((category) => (
+                            <option
+                                key={category.categoryId}
+                                value={category.categoryId}
+                            >
+                                {category.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <button
+                        type="button"
+                        onClick={() => setShowCategoryForm(!showCategoryForm)}
+                    >
+                        + Add Category
+                    </button>
+                </div>
+
+                {showCategoryForm && (
+                    <div style={{
+                        marginTop: "12px",
+                        padding: "15px",
+                        border: "1px solid #ddd",
+                        borderRadius: "8px",
+                        maxWidth: "400px"
+                    }}>
+                        <h3>New Category</h3>
+
+                        <input
+                            type="text"
+                            placeholder="Category name"
+                            value={categoryName}
+                            maxLength="100"
+                            onChange={(event) => setCategoryName(event.target.value)}
+                        />
+
+                        <br /><br />
+
+                        <input
+                            type="text"
+                            placeholder="Description (optional)"
+                            value={categoryDescription}
+                            maxLength="500"
+                            onChange={(event) => setCategoryDescription(event.target.value)}
+                        />
+
+                        <br /><br />
+
+                        <button type="button" onClick={handleAddCategory}>
+                            Save Category
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setShowCategoryForm(false)}
                         >
-                            {category.name}
-                        </option>
-                    ))}
-                </select>
+                            Cancel
+                        </button>
+                    </div>
+                )}
 
                 <br /><br />
 
@@ -259,16 +356,12 @@ function Expenses() {
                                 <td>{expense.paymentMethod}</td>
                                 <td>{expense.expenseDate}</td>
                                 <td>
-                                    <button
-                                        onClick={() => handleEdit(expense)}
-                                    >
+                                    <button onClick={() => handleEdit(expense)}>
                                         Edit
                                     </button>
 
                                     <button
-                                        onClick={() =>
-                                            handleDelete(expense.expenseId)
-                                        }
+                                        onClick={() => handleDelete(expense.expenseId)}
                                     >
                                         Delete
                                     </button>

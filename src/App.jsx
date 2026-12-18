@@ -1,20 +1,43 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./components/Login";
 import Register from "./components/Register";
+import Navbar from "./components/Navbar";
+
 import Dashboard from "./pages/Dashboard";
-import Expenses from "./pages/Expenses";
 import Income from "./pages/Income";
+import Expenses from "./pages/Expenses";
+
 function App() {
+  const token = localStorage.getItem("token");
+
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/expenses" element={<Expenses />} />
-        <Route path="/income" element={<Income />} />
+
+        <Route
+          path="/*"
+          element={
+            token ? (
+              <>
+                <Navbar />
+
+                <Routes>
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/income" element={<Income />} />
+                  <Route path="/expenses" element={<Expenses />} />
+                  <Route path="*" element={<Navigate to="/dashboard" />} />
+                </Routes>
+              </>
+            ) : (
+              <Navigate to="/login" />
+            )
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
