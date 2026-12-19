@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="PaisaLekha dashboard" width="900" />
+  <img src="https://github.com/akshitasharma0683-dev/paisalekha-frontend/blob/main/docs/screenshots/dashboard.PNG" alt="PaisaLekha dashboard" width="900" />
 </p>
 
 ---
@@ -46,7 +46,7 @@
 
 | Income | Expenses |
 |---|---|
-| <img src="docs/screenshots/income.png" alt="Income page" /> | <img src="docs/screenshots/expenses.png" alt="Expenses page" /> |
+| <img src="https://github.com/akshitasharma0683-dev/paisalekha-frontend/blob/main/docs/screenshots/income.PNG" alt="Income page" /> | <img src="screenshots" alt="Expenses page" /> |
 
 ---
 
