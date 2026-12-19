@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="docs/logo.png" alt="PaisaLekha logo" width="90" />
+  <img src="https://github.com/akshitasharma0683-dev/paisalekha-frontend/blob/main/src/assets/paisalekha-logo.svg" alt="PaisaLekha logo" width="90" />
+  
 </p>
 
 <h1 align="center">PaisaLekha: Frontend</h1>
