@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "../css/navbar.css";
-
+import logo from "../assets/paisalekha-mark.svg";
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const navigate = useNavigate();
@@ -30,12 +30,18 @@ function Navbar() {
 
             <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
                 <div className="sidebar-brand">
-                    <div className="sidebar-logo">P</div>
+                    <img
+                        src={logo}
+                        alt="PaisaLekha"
+                        className="sidebar-logo"
+                    />
                     <div>
                         <h2>PaisaLekha</h2>
                         <span>PERSONAL FINANCE</span>
                     </div>
                 </div>
+
+               
 
                 <div className="sidebar-section-label">
                     MENU

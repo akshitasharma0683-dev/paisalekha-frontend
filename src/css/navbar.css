@@ -132,7 +132,7 @@
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     background: #ffffff;
-    color: #172554;
+    color: #f4f5f8;
     font-size: 22px;
     cursor: pointer;
 }
@@ -174,4 +174,11 @@
         width: 100%;
         padding-top: 65px;
     }
+}
+
+.sidebar-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
 }

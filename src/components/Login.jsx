@@ -3,6 +3,7 @@ import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/auth.css";
+import logo from "../assets/paisalekha-logo.svg";
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -30,7 +31,7 @@ function Login() {
 
       localStorage.setItem("token", token);
 
-      navigate("/dashboard");
+      navigate("./dashboard");
     } catch (error) {
       console.error("Login failed:", error);
       setError(
@@ -43,9 +44,12 @@ function Login() {
     <div className="auth-page">
       <div className="auth-card">
         <div className="brand">
-          <div className="brand-icon">₹</div>
-          <h1>PaisaLekha</h1>
-          <p>Take control of your money.</p>
+          <img
+            src={logo}
+            alt="PaisaLekha"
+            className="auth-logo"
+          />
+          <p>Manage your money with confidence</p>
         </div>
 
         <div className="auth-form">

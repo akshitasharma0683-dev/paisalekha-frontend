@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import "../css/auth.css";
+import logo from "../assets/paisalekha-logo.svg";
 function Register() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -34,13 +35,14 @@ function Register() {
 
     <div className="auth-card">
 
-      <div className="brand">
-        <div className="brand-icon">₹</div>
-
-        <h1>PaisaLekha</h1>
-
-        <p>Take control of your money.</p>
-      </div>
+        <div className="brand">
+          <img
+            src={logo}
+            alt="PaisaLekha"
+            className="auth-logo"
+          />
+          <p>Manage your money with confidence</p>
+        </div>
 
       <div className="auth-form">
 

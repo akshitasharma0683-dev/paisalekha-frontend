@@ -156,3 +156,11 @@
         box-sizing: border-box;
     }
 }
+
+.auth-logo {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 16px;
+}
